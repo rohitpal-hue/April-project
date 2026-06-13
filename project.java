@@ -1,4 +1,4 @@
-public // ===== FileCompressor.java =====
+public 
 
 public class FileCompressor {
 protected String inputData;
@@ -10,7 +10,6 @@ this.inputData = input;
 }
 
 public void compress() {
-// To be overridden by subclasses
 this.compressedData = inputData;
 }
 
@@ -23,7 +22,6 @@ System.out.printf("Ratio : %.1f%% of original size%n", compressionRatio);
 public String getCompressed() { return compressedData; }
 }
 
-// ===== RLECompressor.java =====
 public class RLECompressor extends FileCompressor {
 
 public RLECompressor(String input) { super(input); }
@@ -48,7 +46,6 @@ this.compressedData = sb.toString();
 }
 }
 
-// ===== Main.java =====
 public class Main {
 public static void main(String[] args) {
 String input1 = "AAABBBCCDDDDEEEE";
