@@ -1,67 +1,73 @@
-public 
+import java.util.Scanner;
 
-public class FileCompressor {
-protected String inputData;
-protected String compressedData;
-protected double compressionRatio;
+class FileCompressor {
+    protected String inputData;
+    protected String compressedData;
+    protected double compressionRatio;
 
-public FileCompressor(String input) {
-this.inputData = input;
+    public FileCompressor(String input) {
+        this.inputData = input;
+        this.compressedData = "";
+    }
+
+    public void compress() {
+        compressedData = inputData;
+    }
+
+    public void displayResult() {
+        System.out.println("Original: " + inputData);
+        System.out.println("Compressed: " + compressedData);
+
+        if (inputData.length() == 0) {
+            compressionRatio = 0;
+        } else {
+            compressionRatio =
+                ((double) compressedData.length() / inputData.length()) * 100;
+        }
+
+        System.out.printf("Ratio: %.1f%% of original size%n", compressionRatio);
+    }
 }
 
-public void compress() {
-this.compressedData = inputData;
+class RLECompressor extends FileCompressor {
+
+    public RLECompressor(String input) {
+        super(input);
+    }
+
+    @Override
+    public void compress() {
+        if (inputData.length() == 0) {
+            compressedData = "";
+            return;
+        }
+
+        StringBuilder sb = new StringBuilder();
+        int count = 1;
+
+        for (int i = 1; i < inputData.length(); i++) {
+            if (inputData.charAt(i) == inputData.charAt(i - 1)) {
+                count++;
+            } else {
+                sb.append(count).append(inputData.charAt(i - 1));
+                count = 1;
+            }
+        }
+
+        sb.append(count).append(inputData.charAt(inputData.length() - 1));
+        compressedData = sb.toString();
+    }
 }
 
-public void displayResult() {
-System.out.println("Original : " + inputData);
-System.out.println("Compressed: " + compressedData);
-compressionRatio = (double) compressedData.length() / inputData.length() * 100;
-System.out.printf("Ratio : %.1f%% of original size%n", compressionRatio);
-}
-public String getCompressed() { return compressedData; }
-}
+public class sol {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String input = sc.nextLine();
 
-public class RLECompressor extends FileCompressor {
+        RLECompressor rle = new RLECompressor(input);
+        rle.compress();
+        rle.displayResult();
 
-public RLECompressor(String input) { super(input); }
-
-@Override
-public void compress() {
-StringBuilder sb = new StringBuilder();
-int i = 0;
-while (i < inputData.length()) {
-char ch = inputData.charAt(i);
-int count = 1;
-while (i + count < inputData.length()
-&& inputData.charAt(i + count) == ch) {
-count++;
-}
-sb.append(count == 1 ? "" + ch : count + "" + ch);
-i += count;
- 
-
-}
-this.compressedData = sb.toString();
-}
-}
-
-public class Main {
-public static void main(String[] args) {
-String input1 = "AAABBBCCDDDDEEEE";
-RLECompressor rle1 = new RLECompressor(input1);
-rle1.compress();
-rle1.displayResult();
-
-System.out.println("---");
-
-String input2 = "aabcccddddaabb";
-RLECompressor rle2 = new RLECompressor(input2);
-rle2.compress();
-rle2.displayResult();
-}
-}
-
- {
-  
+        sc.close();
+    }
 }
